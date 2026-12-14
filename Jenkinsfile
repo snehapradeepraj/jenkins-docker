@@ -1,9 +1,9 @@
+
 pipeline {
     agent any
 
     environment {
-        REGISTRY = "localhost:5000"
-        IMAGE_NAME = "abh-app"
+        DOCKER = '/usr/local/bin/docker'
     }
 
     stages {
@@ -24,23 +24,21 @@ pipeline {
         stage('3. Build & Tag Docker Image') {
             steps {
                 echo 'Building Docker image...'
-
-                sh 'docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} .'
+                sh '${DOCKER} build -t localhost:5000/abh-app:1 .'
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                echo 'Pushing image to local registry...'
-
-                sh 'docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
+                echo 'Pushing Docker image...'
+                sh '${DOCKER} push localhost:5000/abh-app:1'
             }
         }
     }
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} pushed."
+            echo 'Pipeline completed successfully!'
         }
 
         failure {
