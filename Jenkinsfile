@@ -4,6 +4,7 @@ pipeline {
 
     environment {
         DOCKER = '/usr/local/bin/docker'
+        PATH = '/Applications/Docker.app/Contents/Resources/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'
     }
 
     stages {
